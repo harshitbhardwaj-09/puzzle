@@ -1,0 +1,120 @@
+.cell {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+}
+
+.cell:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px var(--shadow);
+  border-color: var(--accent-color);
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.cell:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Flashing state */
+.cell-flashing {
+  background-color: var(--flash-color);
+  border-color: var(--warning-color);
+  animation: flash 0.5s ease-in-out;
+}
+
+@keyframes flash {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+/* Selected state */
+.cell-selected {
+  background-color: var(--accent-color);
+  border-color: var(--accent-hover);
+  color: white;
+}
+
+.cell-selected .cell-content {
+  color: white;
+  font-weight: bold;
+}
+
+/* Feedback states */
+.cell-correct {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+  animation: correct-pulse 0.5s ease-in-out;
+}
+
+@keyframes correct-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.cell-incorrect {
+  background-color: var(--error-color);
+  border-color: var(--error-color);
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.cell-missed {
+  background-color: var(--warning-color);
+  border-color: var(--warning-color);
+  animation: missed-blink 1s ease-in-out;
+}
+
+@keyframes missed-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.cell-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+
