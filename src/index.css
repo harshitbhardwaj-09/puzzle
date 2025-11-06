@@ -1,34 +1,50 @@
 /* Global styles and CSS variables for theming */
 :root {
-  /* Light theme */
-  --bg-primary: #f5f5f5;
+  /* Light theme - Modern gradient palette */
+  --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   --bg-secondary: #ffffff;
-  --text-primary: #1a1a1a;
-  --text-secondary: #666666;
-  --border-color: #e0e0e0;
-  --accent-color: #4a90e2;
-  --accent-hover: #357abd;
-  --success-color: #4caf50;
-  --error-color: #f44336;
-  --warning-color: #ff9800;
-  --flash-color: #ffeb3b;
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --text-primary: #1a1a2e;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+  --accent-color: #667eea;
+  --accent-hover: #5568d3;
+  --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --success-color: #10b981;
+  --success-glow: rgba(16, 185, 129, 0.3);
+  --error-color: #ef4444;
+  --error-glow: rgba(239, 68, 68, 0.3);
+  --warning-color: #f59e0b;
+  --warning-glow: rgba(245, 158, 11, 0.3);
+  --flash-color: #fbbf24;
+  --flash-glow: rgba(251, 191, 36, 0.5);
   --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-lg: rgba(0, 0, 0, 0.15);
+  --glow-primary: rgba(102, 126, 234, 0.4);
 }
 
-/* Dark theme */
+/* Dark theme - Enhanced dark palette */
 .theme-dark {
-  --bg-primary: #1a1a1a;
-  --bg-secondary: #2d2d2d;
-  --text-primary: #f5f5f5;
-  --text-secondary: #b0b0b0;
-  --border-color: #404040;
-  --accent-color: #6ba3e8;
-  --accent-hover: #4a90e2;
-  --success-color: #66bb6a;
-  --error-color: #ef5350;
-  --warning-color: #ffa726;
-  --flash-color: #ffd54f;
-  --shadow: rgba(0, 0, 0, 0.3);
+  --bg-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  --bg-secondary: #0f3460;
+  --bg-card: rgba(15, 52, 96, 0.95);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --accent-color: #818cf8;
+  --accent-hover: #6366f1;
+  --accent-gradient: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+  --success-color: #34d399;
+  --success-glow: rgba(52, 211, 153, 0.4);
+  --error-color: #f87171;
+  --error-glow: rgba(248, 113, 113, 0.4);
+  --warning-color: #fbbf24;
+  --warning-glow: rgba(251, 191, 36, 0.4);
+  --flash-color: #fde047;
+  --flash-glow: rgba(253, 224, 71, 0.6);
+  --shadow: rgba(0, 0, 0, 0.4);
+  --shadow-lg: rgba(0, 0, 0, 0.6);
+  --glow-primary: rgba(129, 140, 248, 0.5);
 }
 
 * {
@@ -38,14 +54,48 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--bg-primary);
+  background: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated background particles */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+  animation: floatParticles 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes floatParticles {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.1);
+    opacity: 0.9;
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+    opacity: 0.6;
+  }
 }
 
 #root {
@@ -54,6 +104,6 @@ body {
   justify-content: center;
   align-items: center;
   padding: 20px;
+  position: relative;
+  z-index: 1;
 }
-
-

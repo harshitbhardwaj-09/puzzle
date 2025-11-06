@@ -2,110 +2,189 @@
   width: 100%;
   height: 100%;
   aspect-ratio: 1;
-  border: 2px solid var(--border-color);
-  background-color: var(--bg-secondary);
+  border: 3px solid var(--border-color);
+  background: var(--bg-secondary);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   padding: 0;
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   color: var(--text-primary);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+/* Glossy overlay effect */
+.cell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.cell:hover::before {
+  opacity: 1;
 }
 
 .cell:hover:not(:disabled) {
-  transform: scale(1.05);
-  box-shadow: 0 4px 8px var(--shadow);
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 
+    0 8px 24px var(--glow-primary),
+    0 0 20px var(--glow-primary);
   border-color: var(--accent-color);
+  z-index: 10;
 }
 
 .cell:disabled {
   cursor: not-allowed;
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
 .cell:active:not(:disabled) {
   transform: scale(0.95);
+  transition-duration: 0.1s;
 }
 
-/* Flashing state */
+/* Flashing state - Enhanced with glow */
 .cell-flashing {
-  background-color: var(--flash-color);
+  background: var(--flash-color);
   border-color: var(--warning-color);
-  animation: flash 0.5s ease-in-out;
+  animation: flashGlow 0.5s ease-in-out;
+  box-shadow: 
+    0 0 30px var(--flash-glow),
+    0 0 60px var(--flash-glow),
+    inset 0 0 20px rgba(255, 255, 255, 0.5);
+  transform: scale(1.05);
 }
 
-@keyframes flash {
+@keyframes flashGlow {
   0%, 100% {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1.05);
+    box-shadow: 
+      0 0 30px var(--flash-glow),
+      0 0 60px var(--flash-glow);
   }
   50% {
-    opacity: 0.7;
-    transform: scale(1.1);
+    opacity: 0.85;
+    transform: scale(1.15);
+    box-shadow: 
+      0 0 40px var(--flash-glow),
+      0 0 80px var(--flash-glow);
   }
 }
 
-/* Selected state */
+/* Selected state - Enhanced gradient */
 .cell-selected {
-  background-color: var(--accent-color);
+  background: var(--accent-gradient);
   border-color: var(--accent-hover);
   color: white;
+  box-shadow: 
+    0 4px 20px var(--glow-primary),
+    inset 0 0 20px rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
 }
 
 .cell-selected .cell-content {
   color: white;
-  font-weight: bold;
+  font-weight: 900;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  animation: checkmarkPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-/* Feedback states */
+@keyframes checkmarkPop {
+  0% {
+    transform: scale(0) rotate(-180deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Feedback states - Enhanced with glow effects */
 .cell-correct {
-  background-color: var(--success-color);
+  background: var(--success-color);
   border-color: var(--success-color);
-  animation: correct-pulse 0.5s ease-in-out;
+  color: white;
+  animation: correctExplosion 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 
+    0 0 30px var(--success-glow),
+    0 0 60px var(--success-glow),
+    inset 0 0 20px rgba(255, 255, 255, 0.3);
 }
 
-@keyframes correct-pulse {
-  0%, 100% {
-    transform: scale(1);
+@keyframes correctExplosion {
+  0% {
+    transform: scale(0.5) rotate(-180deg);
+    opacity: 0;
   }
   50% {
-    transform: scale(1.15);
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
   }
 }
 
 .cell-incorrect {
-  background-color: var(--error-color);
+  background: var(--error-color);
   border-color: var(--error-color);
-  animation: shake 0.5s ease-in-out;
+  color: white;
+  animation: incorrectShakeGlow 0.6s ease-in-out;
+  box-shadow: 
+    0 0 30px var(--error-glow),
+    0 0 60px var(--error-glow);
 }
 
-@keyframes shake {
+@keyframes incorrectShakeGlow {
   0%, 100% {
-    transform: translateX(0);
+    transform: translateX(0) rotate(0deg);
   }
-  25% {
-    transform: translateX(-5px);
+  15%, 45%, 75% {
+    transform: translateX(-8px) rotate(-3deg);
   }
-  75% {
-    transform: translateX(5px);
+  30%, 60%, 90% {
+    transform: translateX(8px) rotate(3deg);
   }
 }
 
 .cell-missed {
-  background-color: var(--warning-color);
+  background: var(--warning-color);
   border-color: var(--warning-color);
-  animation: missed-blink 1s ease-in-out;
+  color: white;
+  animation: missedReveal 1s ease-in-out;
+  box-shadow: 
+    0 0 30px var(--warning-glow),
+    0 0 60px var(--warning-glow);
 }
 
-@keyframes missed-blink {
+@keyframes missedReveal {
   0%, 100% {
     opacity: 1;
+    transform: scale(1);
+  }
+  25% {
+    opacity: 0.4;
+    transform: scale(0.9);
   }
   50% {
-    opacity: 0.5;
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  75% {
+    opacity: 0.4;
+    transform: scale(0.9);
   }
 }
 
@@ -115,6 +194,54 @@
   justify-content: center;
   width: 100%;
   height: 100%;
+  font-size: inherit;
+  z-index: 1;
+  position: relative;
 }
 
+/* Ripple effect on click */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
 
+.cell::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.cell:active:not(:disabled)::after {
+  animation: ripple 0.6s ease-out;
+}
+
+/* Responsive sizing */
+@media (max-width: 768px) {
+  .cell {
+    border-width: 2px;
+    border-radius: 10px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cell {
+    border-width: 2px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+  }
+}

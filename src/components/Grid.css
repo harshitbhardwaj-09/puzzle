@@ -10,31 +10,107 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   grid-template-rows: repeat(5, 1fr);
-  gap: 8px;
+  gap: 12px;
   width: 100%;
-  max-width: 500px;
+  max-width: 550px;
   aspect-ratio: 1;
-  padding: 20px;
-  background-color: var(--bg-secondary);
-  border-radius: 12px;
-  box-shadow: 0 4px 12px var(--shadow);
+  padding: 25px;
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  box-shadow: 
+    0 10px 40px var(--shadow-lg),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  animation: gridAppear 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes gridAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotateX(20deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotateX(0deg);
+  }
+}
+
+/* Animated border glow */
+.grid::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: var(--accent-gradient);
+  border-radius: 20px;
+  z-index: -1;
+  opacity: 0.3;
+  filter: blur(10px);
+  animation: borderPulse 3s ease-in-out infinite;
+}
+
+@keyframes borderPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.02);
+  }
+}
+
+/* Corner decorations */
+.grid::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  bottom: 15px;
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  pointer-events: none;
+  opacity: 0.3;
 }
 
 /* Responsive design */
 @media (max-width: 768px) {
   .grid {
     max-width: 90vw;
-    gap: 6px;
-    padding: 15px;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .grid::before {
+    border-radius: 16px;
+  }
+
+  .grid::after {
+    border-radius: 12px;
   }
 }
 
 @media (max-width: 480px) {
   .grid {
     max-width: 95vw;
-    gap: 4px;
-    padding: 10px;
+    gap: 8px;
+    padding: 15px;
+    border-radius: 14px;
+  }
+
+  .grid::before {
+    border-radius: 14px;
+  }
+
+  .grid::after {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border-radius: 10px;
   }
 }
-
-
